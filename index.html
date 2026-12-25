@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Smart 4U Sales Update</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1>Smart 4U Sales Update</h1>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-update" aria-controls="view-update" aria-selected="true">Sales update</button>
+      <button role="tab" id="tab-prices" aria-controls="view-prices" aria-selected="false" tabindex="-1">ACC price sheet</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="notice" class="notice" role="alert" hidden></p>
+
+  <div id="view-update" role="tabpanel" aria-labelledby="tab-update">
+    <section class="upload" id="drop">
+      <div id="upload-text">
+        <h2 id="upload-title">Upload the PDR</h2>
+        <p id="upload-detail">Choose the Sales By Product report (.xlsx), or drop it here. The file is read in this browser and is not sent anywhere.</p>
+      </div>
+      <label class="btn primary file"><span id="upload-label">Choose PDR file</span><input type="file" id="pdr" accept=".xlsx,.xlsm,.csv"></label>
+    </section>
+
+    <div id="results" hidden>
+      <p id="checks" class="checks"></p>
+      <section aria-labelledby="h-store">
+        <div class="head"><h2 id="h-store">Store wise</h2><div class="actions" data-pic="store"></div></div>
+        <div class="pic" tabindex="0" role="region" aria-label="Store wise picture"><img id="img-store" alt=""></div>
+      </section>
+      <section aria-labelledby="h-emp">
+        <div class="head"><h2 id="h-emp">Employee wise</h2><div class="actions" data-pic="employee"></div></div>
+        <div class="pic" tabindex="0" role="region" aria-label="Employee wise picture"><img id="img-employee" alt=""></div>
+      </section>
+      <section aria-labelledby="h-ppp">
+        <div class="head"><h2 id="h-ppp">PPP winners list</h2><div class="actions" data-pic="ppp"></div></div>
+        <p id="ppp-summary" class="lead"></p>
+        <div class="pic narrow" id="pic-ppp" tabindex="0" role="region" aria-label="PPP winners picture"><img id="img-ppp" alt=""></div>
+        <div id="ppp-list"></div>
+      </section>
+    </div>
+
+    <section class="inhouse" aria-labelledby="h-inhouse">
+      <h2 id="h-inhouse">In-house sales</h2>
+      <p id="inhouse-help">Enter the receipt # of each in-house sale. These receipts are left out of the sales update and the PPP winners list.</p>
+      <form id="inhouse-form">
+        <label for="inhouse-input" class="sr">In-house receipt numbers</label>
+        <textarea id="inhouse-input" rows="2" placeholder="R1234567890123456" aria-describedby="inhouse-help inhouse-msg" spellcheck="false"></textarea>
+        <button class="btn" type="submit">Ignore receipts</button>
+      </form>
+      <p id="inhouse-msg" class="msg" role="status"></p>
+      <ul id="inhouse-list"></ul>
+      <button class="btn quiet" id="inhouse-clear" type="button" hidden>Remove all</button>
+    </section>
+  </div>
+
+  <div id="view-prices" role="tabpanel" aria-labelledby="tab-prices" hidden>
+    <div class="head">
+      <h2>ACC price sheet</h2>
+      <div class="actions">
+        <button class="btn" id="price-download" type="button">Download Excel</button>
+        <label class="btn file">Upload Excel<input type="file" id="price-upload" accept=".xlsx,.xlsm,.csv"></label>
+        <button class="btn quiet" id="price-reset" type="button">Restore original</button>
+      </div>
+    </div>
+    <p class="lead">Change any cost and the PPP winners list updates right away. Changes are saved in this browser only. To use them on another computer, download the Excel file here and upload it there.</p>
+    <form id="price-add" class="add">
+      <label>SKU<input id="add-sku" required autocomplete="off" maxlength="60"></label>
+      <label class="grow">Name<input id="add-name" autocomplete="off" maxlength="160"></label>
+      <label>Cost<input id="add-cost" required inputmode="decimal" autocomplete="off"></label>
+      <label>Selling price<input id="add-price" inputmode="decimal" autocomplete="off"></label>
+      <button class="btn primary" type="submit">Add item</button>
+    </form>
+    <div class="find"><label for="price-search">Find an item</label><input type="search" id="price-search" placeholder="SKU or name"><span id="price-msg" class="msg" role="status"></span></div>
+    <div class="scroll">
+      <table class="prices">
+        <thead><tr><th scope="col">SKU</th><th scope="col">Name</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Selling price</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="price-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer class="wrap"><a href="https://abo.cricketwireless.com/abo/dashboard" target="_blank" rel="noopener noreferrer">Open the ABO dashboard</a></footer>
+
+<script src="config.js"></script>
+<script src="prices.js"></script>
+<script src="xlsx.js"></script>
+<script src="logic.js"></script>
+<script src="picture.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
